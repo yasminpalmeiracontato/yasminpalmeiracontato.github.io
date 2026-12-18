@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --papel:#ECEFE8;      /* papel vegetal */
-    --papel-2:#E2E6DD;
+    --papel:#F6EFEF;      /* papel rosado */
+    --papel-2:#EFE3E5;
     --grafite:#22262A;    /* traço principal */
     --cinza:#6B7470;      /* traço fino, texto secundário */
     --nanquim:#1F3FBF;    /* caneta técnica azul */
@@ -26,8 +26,8 @@
     font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--grafite);
     background:var(--papel);
     background-image:
-      linear-gradient(rgba(34,38,42,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(34,38,42,.045) 1px,transparent 1px);
+      linear-gradient(rgba(217,72,127,.08) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(217,72,127,.08) 1px,transparent 1px);
     background-size:24px 24px;
   }
   a{color:var(--nanquim)}
@@ -52,7 +52,10 @@
   .abertura{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:min(72vh,640px)}
   h1{font-weight:800;font-size:clamp(2.6rem,6.4vw,5rem);line-height:.98;letter-spacing:-.035em}
   h1 span{display:block}
-  h1 .linha2{color:var(--nanquim)}
+  h1 .linha2{color:var(--nanquim);background:linear-gradient(100deg,transparent 1%,rgba(245,163,199,.75) 2%,rgba(245,163,199,.55) 96%,transparent 98%) 0 72%/100% 38% no-repeat;display:inline;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .oi{font-family:var(--hand);color:var(--rosa);font-size:1.5rem;display:inline-block;transform:rotate(-3deg);margin-bottom:14px}
+  .rabisco{filter:url(#rabisco)}
+  .ps{font-family:var(--hand);color:var(--rosa);font-size:1.25rem;max-width:52ch;margin:34px 0 0 auto;transform:rotate(-1.5deg);text-align:right}
   .abertura p{max-width:46ch;margin-top:26px;color:var(--cinza);font-size:1.15rem}
   .abertura .acoes{margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
   .btn{font-family:var(--sans);font-weight:600;font-size:1rem;padding:12px 20px;border:2px solid var(--grafite);
@@ -121,8 +124,11 @@
   .planta{position:relative;padding:26px 22px 22px;border:1.5px solid var(--grafite);background:var(--papel)}
   .planta svg{width:100%;height:120px;display:block;margin-bottom:16px}
   .planta svg *{fill:none;stroke:var(--grafite);stroke-width:1.4}
-  .fita{position:absolute;top:-13px;right:18px;transform:rotate(3deg);background:var(--marca);
-    font-family:var(--hand);font-size:.95rem;padding:2px 12px;border:1px solid rgba(34,38,42,.25)}
+  .fita{position:absolute;top:-14px;right:16px;transform:rotate(4deg);background:rgba(245,163,199,.85);
+    font-family:var(--hand);font-size:.95rem;padding:3px 16px;
+    clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 45%)}
+  .planta:nth-child(2){transform:rotate(-.6deg)}
+  .planta:nth-child(3){transform:rotate(.5deg)}
   .planta h3{font-weight:600;font-size:1.15rem;line-height:1.25}
   .planta p{color:var(--cinza);font-size:.95rem;margin-top:8px}
   .planta .com{font-family:var(--hand);color:var(--nanquim);margin-top:12px;font-size:1rem}
@@ -149,6 +155,9 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rabisco"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+</svg>
 <div class="prancha">
 
   <div class="topo">
@@ -165,15 +174,16 @@
 
     <section class="abertura" style="padding-top:20px">
       <div>
-        <h1><span>Eu aprendi a ler cidades.</span><span class="linha2">Agora leio dados.</span></h1>
-        <p>Saí da Arquitetura para a Ciência de Dados no Mackenzie levando o mesmo hábito: olhar para algo complexo até os padrões aparecerem. Hoje procuro meu primeiro estágio em dados.</p>
+        <span class="oi">oi, eu sou a Yasmin :)</span>
+        <h1><span>Eu aprendi a ler cidades.</span><span><span class="linha2">Agora leio dados.</span></span></h1>
+        <p>Na Arquitetura eu aprendi a desenhar prédios, e até hoje ando por São Paulo reparando em fachadas que ninguém olha. Um dia percebi que o que eu mais gostava era achar o padrão por trás de tudo. Foi aí que troquei a Arquitetura pela Ciência de Dados, no Mackenzie. Agora quero meu primeiro estágio na área.</p>
         <div class="acoes">
           <a class="btn" href="#projetos">Ver os projetos</a>
           <a class="link-hand" href="https://www.linkedin.com/in/yasminpalmeira" target="_blank" rel="noopener">ou me chame no LinkedIn</a>
         </div>
       </div>
 
-      <svg class="fachada desenha" viewBox="0 0 520 470" role="img" aria-label="Desenho da fachada de um prédio antigo de São Paulo cujas janelas se acendem como um mapa de calor de dados">
+      <svg class="fachada desenha rabisco" viewBox="0 0 520 470" role="img" aria-label="Desenho da fachada de um prédio antigo de São Paulo cujas janelas se acendem como um mapa de calor de dados">
         <!-- contorno do prédio -->
         <path class="t" style="--len:1500" d="M120 440 V120 H400 V440"/>
         <path class="t" style="--len:700" d="M108 120 H412 M114 110 H406 M150 110 V80 H370 V110"/>
@@ -246,7 +256,7 @@
 
     <section id="ferramentas">
       <h2>Legenda</h2>
-      <p class="sub">o que cada material faz nesta obra</p>
+      <p class="sub">os materiais que eu uso, e pra quê</p>
       <ul class="legenda">
         <li><div class="amostra h-py" aria-hidden="true"></div><div><b>Python</b><span>limpar, explorar e modelar dados</span></div></li>
         <li><div class="amostra h-sql" aria-hidden="true"></div><div><b>SQL</b><span>fazer perguntas direto ao banco</span></div></li>
@@ -259,11 +269,11 @@
 
     <section id="projetos">
       <h2>Obras em andamento</h2>
-      <p class="sub">projetos com dados públicos, cada um com pergunta, método e conclusão</p>
+      <p class="sub">ainda no canteiro, mas já com fundação. cada um começa com uma pergunta que eu quis responder</p>
       <div class="obras">
         <article class="planta">
           <span class="fita">em obra</span>
-          <svg viewBox="0 0 200 120" aria-hidden="true">
+          <svg class="rabisco" viewBox="0 0 200 120" aria-hidden="true">
             <path d="M10 110 L40 20 L80 60 L120 15 L190 90"/>
             <circle cx="40" cy="20" r="5"/><circle cx="120" cy="15" r="5"/><circle cx="80" cy="60" r="5"/>
             <path d="M10 110 H190" style="stroke-dasharray:4 4"/>
@@ -274,7 +284,7 @@
         </article>
         <article class="planta">
           <span class="fita">em obra</span>
-          <svg viewBox="0 0 200 120" aria-hidden="true">
+          <svg class="rabisco" viewBox="0 0 200 120" aria-hidden="true">
             <rect x="15" y="70" width="22" height="40"/><rect x="50" y="45" width="22" height="65"/>
             <rect x="85" y="58" width="22" height="52"/><rect x="120" y="25" width="22" height="85"/>
             <rect x="155" y="38" width="22" height="72"/>
@@ -285,7 +295,7 @@
         </article>
         <article class="planta">
           <span class="fita">em obra</span>
-          <svg viewBox="0 0 200 120" aria-hidden="true">
+          <svg class="rabisco" viewBox="0 0 200 120" aria-hidden="true">
             <path d="M20 100 Q60 20 100 60 T180 30"/>
             <path d="M20 100 Q60 60 100 85 T180 70" style="stroke-dasharray:5 4"/>
             <path d="M15 110 H190 M15 110 V10"/>
@@ -296,6 +306,8 @@
         </article>
       </div>
     </section>
+
+    <p class="ps">p.s. se você chegou até aqui, me manda uma mensagem. eu respondo rápido e adoro conversar sobre dados, cidades e prédios antigos ♡</p>
 
     <div class="carimbo" id="contato">
       <div>
