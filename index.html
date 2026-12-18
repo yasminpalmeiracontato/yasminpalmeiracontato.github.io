@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yasmin Palmeira | prancha de dados</title>
+<meta name="description" content="Portfólio de Yasmin Palmeira: da Arquitetura à Ciência de Dados, em São Paulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#ECEFE8;      /* papel vegetal */
+    --papel-2:#E2E6DD;
+    --grafite:#22262A;    /* traço principal */
+    --cinza:#6B7470;      /* traço fino, texto secundário */
+    --nanquim:#1F3FBF;    /* caneta técnica azul */
+    --marca:#F5A3C7;      /* marca-texto rosa */
+    --rosa:#D9487F;       /* rosa profundo */
+    --hand:'Architects Daughter',cursive;
+    --sans:'Bricolage Grotesque',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);font-size:1.0625rem;line-height:1.6;color:var(--grafite);
+    background:var(--papel);
+    background-image:
+      linear-gradient(rgba(34,38,42,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(34,38,42,.045) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  a{color:var(--nanquim)}
+  a:focus-visible,button:focus-visible{outline:2px dashed var(--rosa);outline-offset:4px}
+  .hand{font-family:var(--hand)}
+  mark{background:linear-gradient(transparent 55%,var(--marca) 55%);color:inherit;padding:0 2px}
+
+  /* prancha: moldura de folha técnica */
+  .prancha{max-width:1120px;margin:28px auto;border:2px solid var(--grafite);position:relative;background:transparent}
+  .prancha::before{content:"";position:absolute;inset:8px;border:1px solid var(--grafite);pointer-events:none}
+  .miolo{padding:56px clamp(20px,5vw,64px)}
+
+  /* topo */
+  .topo{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+    padding:22px clamp(20px,5vw,64px) 0}
+  .topo strong{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .topo nav{display:flex;gap:22px;flex-wrap:wrap}
+  .topo nav a{font-family:var(--hand);color:var(--grafite);text-decoration:none;font-size:1.05rem}
+  .topo nav a:hover{color:var(--rosa);text-decoration:underline wavy;text-underline-offset:5px}
+
+  /* abertura */
+  .abertura{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;min-height:min(72vh,640px)}
+  h1{font-weight:800;font-size:clamp(2.6rem,6.4vw,5rem);line-height:.98;letter-spacing:-.035em}
+  h1 span{display:block}
+  h1 .linha2{color:var(--nanquim)}
+  .abertura p{max-width:46ch;margin-top:26px;color:var(--cinza);font-size:1.15rem}
+  .abertura .acoes{margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn{font-family:var(--sans);font-weight:600;font-size:1rem;padding:12px 20px;border:2px solid var(--grafite);
+    background:var(--grafite);color:var(--papel);text-decoration:none;display:inline-block}
+  .btn:hover{background:var(--rosa);border-color:var(--rosa)}
+  .link-hand{font-family:var(--hand);font-size:1.1rem;color:var(--grafite)}
+
+  .fachada{width:100%;height:auto;overflow:visible}
+  .fachada .t{fill:none;stroke:var(--grafite);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .fachada .fino{stroke-width:1;stroke:var(--cinza)}
+  .fachada .jan{stroke:var(--grafite);stroke-width:1.5}
+  .fachada .nota{font-family:var(--hand);font-size:15px;fill:var(--nanquim)}
+  .fachada .seta{fill:none;stroke:var(--nanquim);stroke-width:1.3}
+  .fachada .cota{fill:none;stroke:var(--cinza);stroke-width:1}
+  .fachada .cotatxt{font-family:var(--hand);font-size:13px;fill:var(--rosa)}
+
+  @media (prefers-reduced-motion:no-preference){
+    .desenha .t{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);animation:traco 1.6s ease-out forwards}
+    .desenha .jan{opacity:0;animation:acende .5s ease-out forwards;animation-delay:calc(1.3s + var(--d) * 40ms)}
+    .desenha .anot{opacity:0;animation:acende .6s ease-out 2.6s forwards}
+  }
+  @keyframes traco{to{stroke-dashoffset:0}}
+  @keyframes acende{to{opacity:1}}
+
+  /* seções */
+  section{padding:84px 0 20px}
+  h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
+  .sub{font-family:var(--hand);color:var(--cinza);font-size:1.15rem;margin-top:6px}
+  .intro{max-width:62ch;margin-top:18px;color:var(--cinza)}
+
+  /* corte: trajetória como andares */
+  .corte{margin-top:44px;display:grid;grid-template-columns:110px 1fr;max-width:860px}
+  .nivel{font-family:var(--hand);font-size:.95rem;color:var(--cinza);padding-top:14px;position:relative;text-align:right;padding-right:18px}
+  .nivel::after{content:"";position:absolute;right:0;top:22px;width:0;height:0;
+    border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--grafite)}
+  .andar{border-left:2px solid var(--grafite);border-right:2px solid var(--grafite);padding:14px 22px 26px;position:relative}
+  .andar::before{content:"";position:absolute;left:-2px;right:-2px;top:0;height:9px;
+    background:repeating-linear-gradient(45deg,var(--grafite) 0 1.5px,transparent 1.5px 7px);
+    border-top:2px solid var(--grafite);border-bottom:2px solid var(--grafite)}
+  .andar h3{font-weight:600;font-size:1.2rem;margin-top:10px}
+  .andar .onde{color:var(--cinza);font-size:.95rem}
+  .andar .anota{font-family:var(--hand);color:var(--nanquim);margin-top:8px;font-size:1.05rem}
+  .obra{border-style:dashed;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(31,63,191,.07) 46px 48px)}
+  .obra::before{background:none;border-top:2px dashed var(--grafite);border-bottom:none}
+  .fundacao{border:2px solid var(--grafite);border-top:none;background:var(--papel-2)}
+  .fundacao::before{height:100%;top:0;opacity:.18;border:none;
+    background:repeating-linear-gradient(-45deg,var(--grafite) 0 1px,transparent 1px 9px)}
+  .fundacao > *{position:relative}
+
+  /* legenda */
+  .legenda{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 40px;max-width:900px;list-style:none}
+  .legenda li{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start}
+  .amostra{width:54px;height:38px;border:2px solid var(--grafite)}
+  .h-py{background:repeating-linear-gradient(45deg,var(--grafite) 0 1.5px,transparent 1.5px 7px)}
+  .h-sql{background:repeating-linear-gradient(0deg,var(--grafite) 0 1.5px,transparent 1.5px 7px)}
+  .h-spark{background:radial-gradient(var(--grafite) 1.4px,transparent 1.6px) 0 0/8px 8px}
+  .h-bi{background:var(--marca)}
+  .h-xl{background:
+    repeating-linear-gradient(0deg,var(--grafite) 0 1px,transparent 1px 9px),
+    repeating-linear-gradient(90deg,var(--grafite) 0 1px,transparent 1px 13px)}
+  .legenda b{font-weight:600;display:block}
+  .legenda span{color:var(--cinza);font-size:.97rem}
+
+  /* obras (projetos) */
+  .obras{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .planta{position:relative;padding:26px 22px 22px;border:1.5px solid var(--grafite);background:var(--papel)}
+  .planta svg{width:100%;height:120px;display:block;margin-bottom:16px}
+  .planta svg *{fill:none;stroke:var(--grafite);stroke-width:1.4}
+  .fita{position:absolute;top:-13px;right:18px;transform:rotate(3deg);background:var(--marca);
+    font-family:var(--hand);font-size:.95rem;padding:2px 12px;border:1px solid rgba(34,38,42,.25)}
+  .planta h3{font-weight:600;font-size:1.15rem;line-height:1.25}
+  .planta p{color:var(--cinza);font-size:.95rem;margin-top:8px}
+  .planta .com{font-family:var(--hand);color:var(--nanquim);margin-top:12px;font-size:1rem}
+
+  /* carimbo */
+  .carimbo{margin-top:90px;display:grid;grid-template-columns:2fr 1fr 1fr;border:2px solid var(--grafite)}
+  .carimbo > div{padding:16px 18px;border-right:1px solid var(--grafite)}
+  .carimbo > div:last-child{border-right:none}
+  .carimbo .rot{font-family:var(--hand);color:var(--cinza);font-size:.9rem;display:block}
+  .carimbo .val{font-weight:600}
+  .carimbo .grande{font-weight:800;font-size:1.6rem;letter-spacing:-.02em;line-height:1.1}
+  .carimbo .linha{grid-column:1/-1;border-top:1px solid var(--grafite);border-right:none;display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+  .carimbo .linha a{font-weight:600}
+
+  @media (max-width:860px){
+    .abertura{grid-template-columns:1fr;min-height:auto}
+    .obras{grid-template-columns:1fr}
+    .carimbo{grid-template-columns:1fr}
+    .carimbo > div{border-right:none;border-bottom:1px solid var(--grafite)}
+    .corte{grid-template-columns:76px 1fr}
+    .prancha{margin:0;border-width:0}
+    .prancha::before{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="prancha">
+
+  <div class="topo">
+    <strong>Yasmin Palmeira</strong>
+    <nav aria-label="Seções">
+      <a href="#trajetoria">trajetória</a>
+      <a href="#ferramentas">ferramentas</a>
+      <a href="#projetos">projetos</a>
+      <a href="#contato">contato</a>
+    </nav>
+  </div>
+
+  <main class="miolo">
+
+    <section class="abertura" style="padding-top:20px">
+      <div>
+        <h1><span>Eu aprendi a ler cidades.</span><span class="linha2">Agora leio dados.</span></h1>
+        <p>Saí da Arquitetura para a Ciência de Dados no Mackenzie levando o mesmo hábito: olhar para algo complexo até os padrões aparecerem. Hoje procuro meu primeiro estágio em dados.</p>
+        <div class="acoes">
+          <a class="btn" href="#projetos">Ver os projetos</a>
+          <a class="link-hand" href="https://www.linkedin.com/in/yasminpalmeira" target="_blank" rel="noopener">ou me chame no LinkedIn</a>
+        </div>
+      </div>
+
+      <svg class="fachada desenha" viewBox="0 0 520 470" role="img" aria-label="Desenho da fachada de um prédio antigo de São Paulo cujas janelas se acendem como um mapa de calor de dados">
+        <!-- contorno do prédio -->
+        <path class="t" style="--len:1500" d="M120 440 V120 H400 V440"/>
+        <path class="t" style="--len:700" d="M108 120 H412 M114 110 H406 M150 110 V80 H370 V110"/>
+        <path class="t" style="--len:400" d="M230 80 V60 H290 V80"/>
+        <path class="t fino" style="--len:600" d="M120 390 H400 M120 170 H400"/>
+        <path class="t" style="--len:300" d="M90 440 H430"/>
+        <!-- portas em arco no térreo -->
+        <path class="t" style="--len:300" d="M165 440 V412 a20 20 0 0 1 40 0 V440"/>
+        <path class="t" style="--len:300" d="M240 440 V405 a20 20 0 0 1 40 0 V440"/>
+        <path class="t" style="--len:300" d="M315 440 V412 a20 20 0 0 1 40 0 V440"/>
+        <!-- janelas: cada uma é um dado -->
+        <g id="janelas"></g>
+        <!-- cota lateral -->
+        <g class="anot">
+          <path class="cota" d="M440 120 V440 M434 120 H446 M434 440 H446"/>
+          <text class="cotatxt" x="452" y="285" transform="rotate(90 452 285)">altura: curiosidade ♡</text>
+          <!-- anotações -->
+          <path class="seta" d="M92 200 C110 200, 125 198, 150 197"/>
+          <text class="nota" x="0" y="190">cada janela</text>
+          <text class="nota" x="0" y="208">é um dado</text>
+          <path class="seta" d="M112 318 C140 316, 160 305, 192 290"/>
+          <text class="nota" x="0" y="320">as mais acesas</text>
+          <text class="nota" x="0" y="338">são o padrão</text>
+          <path class="seta" d="M300 30 C285 40, 270 50, 262 62"/>
+          <text class="nota" x="302" y="28">Vila Buarque, mais ou menos</text>
+        </g>
+      </svg>
+    </section>
+
+    <section id="trajetoria">
+      <h2>Corte da trajetória</h2>
+      <p class="sub">lido de baixo para cima, como se constrói</p>
+      <div class="corte">
+        <div class="nivel">cobertura</div>
+        <div class="andar obra">
+          <h3>Ciência de Dados</h3>
+          <div class="onde">Universidade Presbiteriana Mackenzie, previsão 2029</div>
+          <div class="anota">em obra: programação, estatística, visualização e machine learning</div>
+        </div>
+
+        <div class="nivel">nov. 2026</div>
+        <div class="andar">
+          <h3>Atendente</h3>
+          <div class="onde">Freeze Gelatos Saudáveis, tempo integral</div>
+          <div class="anota">horário de pico, fila, delivery e fechamento: um sistema funcionando ao vivo</div>
+        </div>
+
+        <div class="nivel">jun. 2025</div>
+        <div class="andar">
+          <h3>Recepcionista</h3>
+          <div class="onde">Coco Bambu Restaurante</div>
+          <div class="anota">distribuir mesas num salão cheio é otimização em tempo real</div>
+        </div>
+
+        <div class="nivel">fev. 2025</div>
+        <div class="andar">
+          <h3>Operadora de caixa</h3>
+          <div class="onde">GPA</div>
+          <div class="anota">todo fechamento precisava bater, centavo por centavo</div>
+        </div>
+
+        <div class="nivel">fundação</div>
+        <div class="andar fundacao">
+          <h3>Arquitetura</h3>
+          <div class="onde">Universidade Presbiteriana Mackenzie</div>
+          <div class="anota">onde aprendi a olhar: estrutura, escala, detalhe</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ferramentas">
+      <h2>Legenda</h2>
+      <p class="sub">o que cada material faz nesta obra</p>
+      <ul class="legenda">
+        <li><div class="amostra h-py" aria-hidden="true"></div><div><b>Python</b><span>limpar, explorar e modelar dados</span></div></li>
+        <li><div class="amostra h-sql" aria-hidden="true"></div><div><b>SQL</b><span>fazer perguntas direto ao banco</span></div></li>
+        <li><div class="amostra h-spark" aria-hidden="true"></div><div><b>PySpark</b><span>quando a base não cabe na memória</span></div></li>
+        <li><div class="amostra h-bi" aria-hidden="true"></div><div><b>Power BI</b><span>painéis para quem precisa decidir</span></div></li>
+        <li><div class="amostra h-xl" aria-hidden="true"></div><div><b>Excel</b><span>onde os números aparecem primeiro</span></div></li>
+        <li><div class="amostra" aria-hidden="true" style="border-style:dashed"></div><div><b>Idiomas</b><span>português, inglês avançado e francês intermediário</span></div></li>
+      </ul>
+    </section>
+
+    <section id="projetos">
+      <h2>Obras em andamento</h2>
+      <p class="sub">projetos com dados públicos, cada um com pergunta, método e conclusão</p>
+      <div class="obras">
+        <article class="planta">
+          <span class="fita">em obra</span>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M10 110 L40 20 L80 60 L120 15 L190 90"/>
+            <circle cx="40" cy="20" r="5"/><circle cx="120" cy="15" r="5"/><circle cx="80" cy="60" r="5"/>
+            <path d="M10 110 H190" style="stroke-dasharray:4 4"/>
+          </svg>
+          <h3>Patrimônio histórico de São Paulo</h3>
+          <p>Onde estão os imóveis tombados da cidade, e o que os bairros com mais patrimônio têm em comum?</p>
+          <div class="com">Python, dados geográficos, dados abertos da prefeitura</div>
+        </article>
+        <article class="planta">
+          <span class="fita">em obra</span>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <rect x="15" y="70" width="22" height="40"/><rect x="50" y="45" width="22" height="65"/>
+            <rect x="85" y="58" width="22" height="52"/><rect x="120" y="25" width="22" height="85"/>
+            <rect x="155" y="38" width="22" height="72"/>
+          </svg>
+          <h3>Painel de um e-commerce brasileiro</h3>
+          <p>Quais produtos vendem mais, onde as entregas atrasam e como isso aparece nas avaliações?</p>
+          <div class="com">SQL e Power BI</div>
+        </article>
+        <article class="planta">
+          <span class="fita">em obra</span>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <path d="M20 100 Q60 20 100 60 T180 30"/>
+            <path d="M20 100 Q60 60 100 85 T180 70" style="stroke-dasharray:5 4"/>
+            <path d="M15 110 H190 M15 110 V10"/>
+          </svg>
+          <h3>ENEM em escala com PySpark</h3>
+          <p>Como o desempenho muda entre regiões e tipos de escola, numa base grande demais para a planilha?</p>
+          <div class="com">PySpark e Python</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="carimbo" id="contato">
+      <div>
+        <span class="rot">autora</span>
+        <div class="grande">Yasmin Palmeira</div>
+      </div>
+      <div>
+        <span class="rot">procura</span>
+        <div class="val">Estágio em dados: análise, ciência, engenharia ou BI</div>
+      </div>
+      <div>
+        <span class="rot">local</span>
+        <div class="val">São Paulo ou remoto</div>
+      </div>
+      <div class="linha">
+        <span class="rot" style="display:inline">contato</span>
+        <a href="https://www.linkedin.com/in/yasminpalmeira" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/yasminpalmeiracontato" target="_blank" rel="noopener">GitHub</a>
+        <span class="rot" style="display:inline;margin-left:auto">prancha desenhada em 2026</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  // janelas da fachada: a intensidade do marca-texto é o "dado" de cada uma
+  (function(){
+    var g = document.getElementById('janelas'), ns = 'http://www.w3.org/2000/svg';
+    var cols = [150,205,260,315,365], rows = [190,240,290,340];
+    var calor = [[.15,.35,.9,.4,.2],[.3,.7,1,.65,.25],[.2,.55,.85,.5,.1],[.05,.25,.45,.3,.15]];
+    var i = 0;
+    rows.forEach(function(y,r){
+      cols.forEach(function(x,c){
+        var w = document.createElementNS(ns,'rect');
+        w.setAttribute('x', x - 14); w.setAttribute('y', y - 18);
+        w.setAttribute('width', 28); w.setAttribute('height', 34);
+        w.setAttribute('class','jan');
+        w.setAttribute('fill', 'rgba(245,163,199,' + calor[r][c] + ')');
+        w.style.setProperty('--d', i++);
+        g.appendChild(w);
+      });
+    });
+  })();
+</script>
+</body>
+</html>
